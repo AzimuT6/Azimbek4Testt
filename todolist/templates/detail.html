@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачи</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 15px; }
+        input, textarea { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+        .task { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .completed { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>Список задач</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Название задачи" required>
+        <textarea name="description" rows="3" placeholder="Описание (необязательно)"></textarea>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <hr>
+
+    {% for task in tasks %}
+        <div class="task">
+            <div>
+                <a href="{% url 'detail' task.pk %}" class="{% if task.completed %}completed{% endif %}">
+                    {{ task.title }}
+                </a>
+                <small>— {% if task.completed %}Выполнено{% else %}Не выполнено{% endif %}</small>
+            </div>
+
+            <form method="post" action="{% url 'toggle_task' task.pk %}">
+                {% csrf_token %}
+                <button type="submit">
+                    {% if task.completed %}Вернуть{% else %}Выполнить{% endif %}
+                </button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Задач пока нет</p>
+    {% endfor %}
+</body>
+</html>

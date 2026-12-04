@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from todolist import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('task/<int:pk>/', views.detail, name='detail'),
+    path('task/<int:pk>/toggle/', views.toggle_task, name='toggle_task'),
+    path('', views.index, name='index'),
 ]
